@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pagamento Seguro | DAPfy</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root { 
+            --mp-blue: #009ee3;
+            --mp-dark: #0087c3;
+            --whatsapp: #25d366;
+            --whatsapp-dark: #1eb954;
+            --bg-body: #e0e7ff; 
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --text-main: #111827; 
+            --text-muted: #6b7280;
+        }
+        
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: var(--bg-body);
+            background-image: radial-gradient(at 10% 10%, rgba(199, 210, 254, 0.5) 0px, transparent 50%),
+                              radial-gradient(at 90% 90%, rgba(165, 180, 252, 0.5) 0px, transparent 50%);
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100dvh; 
+            width: 100vw;
+            overflow: hidden; 
+            padding: 12px;
+        }
+
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(15px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .checkout-card { 
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            width: 100%; 
+            max-width: 380px; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            max-height: 98dvh;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            animation: cardAppear 0.5s ease-out forwards;
+        }
+
+        .mp-header {
+            background: linear-gradient(135deg, var(--mp-blue) 0%, #008ad2 100%);
+            padding: 25px 24px 50px;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        h3 { font-size: 1.25rem; font-weight: 800; margin: 0; letter-spacing: -0.04em; position: relative; z-index: 1; }
+        .subtitle { font-size: 0.8rem; opacity: 0.9; margin-top: 4px; font-weight: 500; position: relative; z-index: 1; }
+
+        .content-body { 
+            padding: 0 24px; 
+            margin-top: -35px; 
+            position: relative;
+            z-index: 10;
+        }
+
+        .price-highlight-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            padding: 18px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 10px 20px -4px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .label-total { font-size: 0.65rem; color: #6b7280; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+
+        .price-badge { 
+            color: var(--text-main);
+            font-weight: 800; 
+            font-size: 2.5rem; 
+            display: block;
+            line-height: 1;
+            margin-top: 4px;
+            letter-spacing: -0.05em;
+        }
+
+        .step-tutorial {
+            margin: 18px 0;
+            padding: 0 4px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: #374151;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        
+        .step-icon {
+            background: #e0f2fe;
+            color: var(--mp-blue);
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .action-buttons { padding: 0 24px 8px; display: flex; flex-direction: column; gap: 8px; }
+
+        .btn-pay, .btn-whatsapp { 
+            text-decoration: none; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 52px; 
+            border-radius: 12px; 
+            font-weight: 700; 
+            font-size: 1rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-pay { background: var(--mp-blue); box-shadow: 0 4px 12px rgba(0, 158, 227, 0.25); }
+        .btn-whatsapp { background: var(--whatsapp); box-shadow: 0 4px 12px rgba(37, 211, 102, 0.15); }
+
+        .btn-whatsapp i { font-size: 1.2rem; margin-right: 8px; line-height: 0; }
+
+        .btn-pay:active, .btn-whatsapp:active { transform: scale(0.98); opacity: 0.9; }
+
+        .security-note {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 0 25px;
+            margin: 5px 0 12px; /* Margem reduzida para subir o rodapé */
+            line-height: 1.3;
+        }
+
+        .timer-badge {
+            font-size: 0.72rem;
+            color: #d97706; 
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 2px;
+        }
+
+        .footer-secure {
+            background: rgba(249, 250, 251, 0.8);
+            padding: 12px 20px; /* Padding reduzido para um rodapé mais compacto */
+            border-top: 1px solid #f1f1f1;
+            font-size: 0.72rem;
+            color: #9ca3af;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 6px;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="checkout-card">
+    <div class="mp-header">
+        <h3>DAPfy Solutions</h3>
+        <p class="subtitle">Ativação de Licença Lojista</p>
+    </div>
+
+    <div class="content-body">
+        <div class="price-highlight-card">
+            <span class="label-total">Valor do Plano</span>
+            <span class="price-badge">
+                <small style="font-size: 1.2rem; font-weight: 500; vertical-align: super; margin-right: 2px;">R$</small>9,99
+            </span>
+        </div>
+
+        <div class="step-tutorial">
+            <div class="step-item">
+                <div class="step-icon"><i class="bi bi-wallet2"></i></div>
+                <span>Pague via <b>Mercado Pago</b>.</span>
+            </div>
+            <div class="step-item">
+                <div class="step-icon"><i class="bi bi-camera"></i></div>
+                <span>Tire um <b>Print</b> do comprovante.</span>
+            </div>
+            <div class="step-item">
+                <div class="step-icon"><i class="bi bi-send-check"></i></div>
+                <span>Envie para a <b>Ativação</b> imediata.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <a href="https://mpago.la/2LwD3d4" target="_blank" class="btn-pay">
+            Mercado Pago
+        </a>
+        <a id="btnZap" href="#" target="_blank" class="btn-whatsapp">
+            <i class="bi bi-whatsapp"></i> Enviar Comprovante
+        </a>
+        <div class="timer-badge">
+            <i class="bi bi-lightning-charge-fill"></i>
+            Liberação em até 5 minutos
+        </div>
+    </div>
+
+    <p class="security-note">
+        <i class="bi bi-shield-lock"></i> Seus dados estão <b>100% protegidos</b> e a renovação é processada de forma segura.
+    </p>
+
+    <div class="footer-secure">
+        <i class="bi bi-patch-check-fill" style="color: #10b981;"></i>
+        <span>Pagamento via Mercado Pago</span>
+    </div>
+</div>
+
+<script>
+    const msg = encodeURIComponent("Olá! Realizei o pagamento da renovação DAPfy. Segue o comprovante para ativação em 5 minutos!");
+    document.getElementById('btnZap').href = `https://wa.me/5551984107530?text=${msg}`;
+</script>
+
+</body>
+</html>
